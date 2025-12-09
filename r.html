@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Database Practical Examples</title>
+<style>
+    body {
+        background: #f2f2f2;
+        font-family: Arial, sans-serif;
+        padding: 30px;
+    }
+
+    .container {
+        max-width: 900px;
+        margin: auto;
+    }
+
+    .card {
+        background: #ffffff;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-radius: 12px;
+        box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .title {
+        font-size: 22px;
+        font-weight: bold;
+        margin-bottom: 15px;
+        color: #333;
+    }
+
+    .block {
+        margin-bottom: 10px;
+    }
+
+    .label {
+        font-size: 18px;
+        font-weight: bold;
+        color: #0078ff;
+    }
+
+    pre {
+        background: #1e1e1e;
+        color: #00ffea;
+        padding: 15px;
+        border-radius: 8px;
+        overflow-x: auto;
+        font-size: 15px;
+    }
+
+    .solution {
+        background: #e8f3ff;
+        padding: 15px;
+        border-left: 4px solid #0078ff;
+        border-radius: 6px;
+        margin-top: 8px;
+    }
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- 1 -->
+    <div class="card">
+        <div class="title">1. Create a Database</div>
+        <div class="block">
+            <div class="label">SQL Command:</div>
+            <pre>CREATE DATABASE teacher;
+USE teacher;</pre>
+        </div>
+        <div class="solution">
+            <b>Solution:</b> Creates a database named <b>teacher</b> and selects it for use.
+        </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="card">
+        <div class="title">2. Create a User and Grant Privileges</div>
+        <div class="block">
+            <div class="label">SQL Command:</div>
+            <pre>CREATE USER Ahmed IDENTIFIED BY '123456';
+GRANT ALL PRIVILEGES ON teacher.* TO Ahmed;</pre>
+        </div>
+        <div class="solution">
+            <b>Solution:</b> Creates user <b>Ahmed</b> and gives him full permissions on the <b>teacher</b> database.
+        </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="card">
+        <div class="title">3. Create a Table</div>
+        <div class="block">
+            <div class="label">SQL Command:</div>
+            <pre>CREATE TABLE Student(
+    S_ID int,
+    S_Name varchar(50),
+    Gender varchar(10),
+    Age int,
+    RegDate date
+);</pre>
+        </div>
+        <div class="solution">
+            <b>Solution:</b> Creates a table named <b>Student</b> with 5 columns.
+        </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="card">
+        <div class="title">4. Insert Data into Student Table</div>
+        <div class="block">
+            <div class="label">SQL Command:</div>
+            <pre>INSERT INTO Student(S_ID, S_Name, Gender, Age, RegDate)
+VALUES 
+(1, 'Ali', 'Male', 20, '2025-12-01'),
+(2, 'Sara', 'Female', 22, '2025-12-02'),
+(3, 'Omar', 'Male', 21, '2025-12-03'),
+(4, 'Lina', 'Female', 23, '2025-12-04');</pre>
+        </div>
+        <div class="solution">
+            <b>Solution:</b> Inserts 4 sample records into the <b>Student</b> table.
+        </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="card">
+        <div class="title">5. Show Tables</div>
+        <div class="block">
+            <div class="label">SQL Command:</div>
+            <pre>SHOW TABLES;</pre>
+        </div>
+        <div class="solution">
+            <b>Solution:</b> Displays all tables inside the selected database.
+        </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="card">
+        <div class="title">6. Alter Table (Add, Modify, Drop Column)</div>
+        <div class="block">
+            <div class="label">SQL Command:</div>
+            <pre>ALTER TABLE Student ADD address int;
+ALTER TABLE Student MODIFY address varchar(255);
+ALTER TABLE Student DROP COLUMN address;</pre>
+        </div>
+        <div class="solution">
+            <b>Solution:</b> Adds, modifies, then removes the <b>address</b> column.
+        </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="card">
+        <div class="title">7. Show Columns</div>
+        <div class="block">
+            <div class="label">SQL Command:</div>
+            <pre>SHOW COLUMNS FROM teacher.Student;</pre>
+        </div>
+        <div class="solution">
+            <b>Solution:</b> Displays full structure of the <b>Student</b> table.
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
